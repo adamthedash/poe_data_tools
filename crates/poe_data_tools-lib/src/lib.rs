@@ -18,8 +18,10 @@ pub enum Patch {
     Two,
     /// A specific game patch eg. "3.4.0.12"
     /// PoE1 - "3.*"
-    /// PoE2 - "4.*" | "0.*"
-    // (adam) NOTE: After patch 4.5.5.X, PoE2 started versioning with 0.5.5.X
+    /// PoE2 - "4.*" | "0.*" | "1."
+    // (adam) NOTE:
+    //      After patch 4.5.5.X, PoE2 started versioning with 0.5.5.X
+    //      After patch 0.5.5.10, PoE2 started versioning with 1.0.0.X
     Specific(String),
 }
 
@@ -31,7 +33,7 @@ impl Patch {
             One => 1,
             Two => 2,
             Specific(s) if s.starts_with("3.") => 1,
-            Specific(s) if s.starts_with("4.") | s.starts_with("0.") => 2,
+            Specific(s) if s.starts_with("4.") | s.starts_with("0.") | s.starts_with("1.") => 2,
             // TODO: Bubble this error up rather than panicing
             Specific(s) => panic!("Invalid major patch version {s:?}"),
         }
@@ -70,5 +72,6 @@ mod tests {
         assert_eq!(Patch::Specific("3.0.0.3".to_owned()).major(), 1);
         assert_eq!(Patch::Specific("4.0.0.3".to_owned()).major(), 2);
         assert_eq!(Patch::Specific("0.0.0.3".to_owned()).major(), 2);
+        assert_eq!(Patch::Specific("1.0.0.1".to_owned()).major(), 2);
     }
 }
